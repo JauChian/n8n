@@ -1,0 +1,219 @@
+{
+  "name": "Computer Repair Request Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1nG9kcdABoLwvOa7KAYsZpJ0FJLKG9WjA1DBrbF5Vs5k",
+          "mode": "list",
+          "cachedResultName": "Computer Repair Request Form (回覆)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nG9kcdABoLwvOa7KAYsZpJ0FJLKG9WjA1DBrbF5Vs5k/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2025130606,
+          "mode": "list",
+          "cachedResultName": "表單回應 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nG9kcdABoLwvOa7KAYsZpJ0FJLKG9WjA1DBrbF5Vs5k/edit#gid=2025130606"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -688,
+        48
+      ],
+      "id": "c3dbb972-24ee-4c32-a609-947eaf2e265c",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "wgstih6IWy15AAmc",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e9ec879e-3a84-41da-ad46-b41f3f4c3dfa",
+              "leftValue": "={{ $json[\"Issue Severity Level\"] }}",
+              "rightValue": "Critical",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -464,
+        48
+      ],
+      "id": "3b361a1d-0b64-4c5a-9e42-902ad255434b",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "joy_mail1125@hotmail.com",
+        "subject": "={{ $json[\"Full Name\"] }} - Computer Repair Request Submitted",
+        "message": "=Hi Joy,<br><br>\n\nA new computer repair request has been submitted.<br><br>\n\n<b>Requester Details:</b><br>\nFull Name: {{ $json[\"Full Name\"] }}<br>\nDepartment: {{ $json[\"Department Name\"] }}<br>\nContact Number:{{ $json[\"Contact Number \"] }}<br><br>\n\n<b>Device Information:</b><br>\nType:<{{ $json[\"Type Device \"] }}br>\nCommon Issues: {{ $json[\"Common Issues (Select all that apply)\"] }}<br>\nRemote Assistance: {{ $json[\"Do you accept remote assistance?  \"] }}<br>\nSeverity Level: {{ $json[\"Issue Severity Level\"] }}<br><br>\n\nBest regards,<br>\nIT Support Team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -240,
+        -48
+      ],
+      "id": "9dde9683-e3df-4b69-8eeb-30b6f1116302",
+      "name": "Send a message",
+      "webhookId": "2fbfd56f-d28a-4deb-bfa6-88332e35af81",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "XY01ctifFjarwq5L",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 取得所有輸入項目\nconst inputItems = $input.all();\n\n// 建立每列 HTML\nlet rows = inputItems.map(item => {\n  const data = item.json;\n\n  return `\n    <tr>\n      <td>${data[\"Full Name\"] || \"N/A\"}</td>\n      <td>${data[\"Department Name\"] || \"N/A\"}</td>\n      <td>${data[\"Contact Number \"]?.trim() || \"N/A\"}</td>\n      <td>${data[\"Type Device \"]?.trim() || \"N/A\"}</td>\n      <td>${data[\"Common Issues (Select all that apply)\"] || \"N/A\"}</td>\n      <td>${data[\"Do you accept remote assistance? \"] || \"N/A\"}</td>\n      <td>${data[\"Issue Severity Level\"] || \"N/A\"}</td>\n    </tr>\n  `;\n}).join(\"\");\n\n// 組成完整表格\nreturn [{\n  json: {\n    summaryTable: `\n      <table border=\"1\" cellspacing=\"0\" cellpadding=\"6\" style=\"border-collapse: collapse;\">\n        <thead>\n          <tr style=\"background-color: #f2f2f2;\">\n            <th>Full Name</th>\n            <th>Department</th>\n            <th>Contact</th>\n            <th>Device</th>\n            <th>Common Issues</th>\n            <th>Remote Assistance</th>\n            <th>Severity</th>\n          </tr>\n        </thead>\n        <tbody>\n          ${rows}\n        </tbody>\n      </table>\n    `\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -240,
+        144
+      ],
+      "id": "e6e03ac6-5e20-4979-9fe1-fe19dfaa2074",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "sendTo": "joy_mail1125@hotmail.com",
+        "subject": "Daily Non-Urgent Repair Summary",
+        "message": "=Hi Joy,<br><br> Here is today’s computer repair summary:<br><br> {{$json[\"summaryTable\"]}}<br><br> Best regards,<br> Automated IT System",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        144
+      ],
+      "id": "677d1d59-768a-411c-8d7a-2c696c1e1e03",
+      "name": "Send a message1",
+      "webhookId": "2372fd87-bd7d-4935-8097-b829666353fd",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "XY01ctifFjarwq5L",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 2,
+        "unit": "hours"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -16,
+        144
+      ],
+      "id": "b643e6a2-0a97-4c1f-a36c-981d6754d9bc",
+      "name": "Wait",
+      "webhookId": "ade2e038-03c0-452e-8925-7f8da9153307"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "73576f25-c9d7-4015-974a-b70d8d9b2a77",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "92f5e17551e54b7829b97a491ca4ebcc28b30e56770ef1f77a4d295952600412"
+  },
+  "id": "WWhDEk2l8TD5KP7S",
+  "tags": []
+}

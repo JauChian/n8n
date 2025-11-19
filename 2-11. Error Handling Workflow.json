@@ -1,0 +1,142 @@
+{
+  "name": "2-11. Error Handling Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        16,
+        272
+      ],
+      "id": "50ccd5bd-855d-4724-89f5-4f449909465b",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "fileSelector": "hello",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        240,
+        32
+      ],
+      "id": "6fdb8cb7-29bf-426e-872e-dafc900bf1b6",
+      "name": "Read/Write Files from Disk",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "\n\nreturn {};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        32
+      ],
+      "id": "bfb138b2-1473-44fc-8c5e-964e1dcf90de",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "url": "=https://jsonplaceholder.typicode.com/todos/{{ $json.id }}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        224,
+        272
+      ],
+      "id": "0ccb77fc-87ba-4ab8-8b49-beb7766e4d7e",
+      "name": "HTTP Request",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "jsCode": "throw new Error(\"This is an error\");"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        480
+      ],
+      "id": "2d072e4b-fde8-4d58-8540-cf4ab2451307",
+      "name": "Code1",
+      "retryOnFail": false,
+      "maxTries": 5,
+      "waitBetweenTries": 5000,
+      "notesInFlow": true,
+      "notes": "Something Wrong"
+    },
+    {
+      "parameters": {
+        "jsCode": "return {\n  \"status\": \"successful\"  \n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        512,
+        416
+      ],
+      "id": "f3b51585-9530-4a3d-b75a-60fa34bc6542",
+      "name": "Code2"
+    }
+  ],
+  "pinData": {
+    "When clicking ‘Execute workflow’": [
+      {
+        "json": {}
+      }
+    ]
+  },
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "Code2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "154981e6-60ab-493a-887c-dec8a1b52b51",
+  "meta": {
+    "instanceId": "92f5e17551e54b7829b97a491ca4ebcc28b30e56770ef1f77a4d295952600412"
+  },
+  "id": "irnCrsstqLLtiYlp",
+  "tags": []
+}

@@ -1,0 +1,76 @@
+{
+  "name": "2-1. Convert to File",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "06022642-8ce4-4f59-81bc-576b4874767c",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "options": {
+          "delimiter": ",",
+          "fileName": "students",
+          "headerRow": true
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "2bca00e7-6db1-4fb1-9972-243e8198451e",
+      "name": "Convert to File"
+    }
+  ],
+  "pinData": {
+    "When clicking ‘Execute workflow’": [
+      {
+        "json": {
+          "id": 1,
+          "name": "John",
+          "age": 15,
+          "class": "A"
+        }
+      },
+      {
+        "json": {
+          "id": 2,
+          "name": "Merry",
+          "age": 14,
+          "class": "B"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "4f2e2e24-4264-48bf-887b-afd898bbe500",
+  "meta": {
+    "instanceId": "92f5e17551e54b7829b97a491ca4ebcc28b30e56770ef1f77a4d295952600412"
+  },
+  "id": "XTxcB7Yjo13rFRjo",
+  "tags": []
+}

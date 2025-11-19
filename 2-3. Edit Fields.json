@@ -1,0 +1,70 @@
+{
+  "name": "2-3. Edit Fields",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "75f72f86-8f23-4fe5-8031-a0fff6991d04",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"username\":\"{{ $json.username }}\",\n  \"user_id\": \"{{ $json.user_id }}\",\n  \"money_in_twd\":{{ $json.cash }}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "a11e40a8-86ad-4c67-9a55-2c2a41b367d0",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {
+    "When clicking ‘Execute workflow’": [
+      {
+        "json": {
+          "id": 1,
+          "username": "Eric",
+          "user_id": "@eric_777",
+          "cash": 50000,
+          "cash_type": "TWD",
+          "avatar_url": "https://example.com/v/1234",
+          "created_at": "2025/09/01 11:00:12",
+          "updated_at": "2025/09/01 22:12:32"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "fbe56403-fd75-42f9-81b1-ed7130fe70fc",
+  "meta": {
+    "instanceId": "92f5e17551e54b7829b97a491ca4ebcc28b30e56770ef1f77a4d295952600412"
+  },
+  "id": "4fXkHOovoBAUUSzd",
+  "tags": []
+}

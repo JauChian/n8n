@@ -1,0 +1,581 @@
+{
+  "name": "2-5. Notes to Google Sheets Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -80
+      ],
+      "id": "31cd2393-b9d5-4b24-bc12-e61d47e99cd4",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "resource": "spreadsheet",
+        "title": "記帳隨手記",
+        "sheetsUi": {
+          "sheetValues": [
+            {
+              "title": "資訊總攬"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        -80
+      ],
+      "id": "be9bb56c-b9af-4b77-b956-d9365858cf3d",
+      "name": "Create spreadsheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eF51KYvA4IdKaIDP",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"sheet_url\" : \"https://docs.google.com/spreadsheets/d/{{ $json.spreadsheetId }}/edit?gid=0#gid=0\",\n  \"spreadsheetId\": \"{{ $json.spreadsheetId }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        -80
+      ],
+      "id": "1d5f5974-bdd8-4ac6-b866-cc41b7212732",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "title": "9月",
+        "options": {
+          "tabColor": "#00FF77"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        -80
+      ],
+      "id": "65ad6dc1-7a02-4891-b889-cb978f42eff8",
+      "name": "Create sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eF51KYvA4IdKaIDP",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Create Spreadsheet\n\n",
+        "height": 272,
+        "width": 1072
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -112,
+        -160
+      ],
+      "typeVersion": 1,
+      "id": "4088074b-5517-4089-8069-a9bcba2b21d5",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n    \"Date\": \"05/11/2025\",\n    \"Cate\": \"Dinner\",\n    \"Name\": \"Beef Noodle\",\n    \"Price\": 20\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        256
+      ],
+      "id": "c4a9f6bd-aebc-4eb9-a576-9a04a674ae9f",
+      "name": "Mock data"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "14vf5VPWmr_F726a2qSdYqNX_Ryvwqd9bXxgHL43y0eI",
+          "mode": "list",
+          "cachedResultName": "記帳隨手記",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14vf5VPWmr_F726a2qSdYqNX_Ryvwqd9bXxgHL43y0eI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "9月",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "Date"
+          ],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Cate",
+              "displayName": "Cate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Price",
+              "displayName": "Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        448
+      ],
+      "id": "12042cc4-01f0-461f-9041-df570915399b",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eF51KYvA4IdKaIDP",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "14vf5VPWmr_F726a2qSdYqNX_Ryvwqd9bXxgHL43y0eI",
+          "mode": "list",
+          "cachedResultName": "記帳隨手記",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14vf5VPWmr_F726a2qSdYqNX_Ryvwqd9bXxgHL43y0eI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2021626683,
+          "mode": "list",
+          "cachedResultName": "9月",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14vf5VPWmr_F726a2qSdYqNX_Ryvwqd9bXxgHL43y0eI/edit#gid=2021626683"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": 2,
+            "Price": "100",
+            "Date": "06/11/2050",
+            "Cate": "Lunch",
+            "Name": "Fish"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Cate",
+              "displayName": "Cate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Price",
+              "displayName": "Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        480,
+        256
+      ],
+      "id": "916da4ab-db52-45e5-a2e7-724fd9166712",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eF51KYvA4IdKaIDP",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "14vf5VPWmr_F726a2qSdYqNX_Ryvwqd9bXxgHL43y0eI",
+          "mode": "list",
+          "cachedResultName": "記帳隨手記",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14vf5VPWmr_F726a2qSdYqNX_Ryvwqd9bXxgHL43y0eI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2021626683,
+          "mode": "list",
+          "cachedResultName": "9月",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14vf5VPWmr_F726a2qSdYqNX_Ryvwqd9bXxgHL43y0eI/edit#gid=2021626683"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        704,
+        256
+      ],
+      "id": "a6e4a6cd-8ff9-4f05-964d-561b967f2e4e",
+      "name": "Delete rows or columns from sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eF51KYvA4IdKaIDP",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n    \"Date\": \"05/11/2025\",\n    \"Cate\": \"Breakfast\",\n    \"Name\": \"Latte\",\n    \"Price\": 5\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        448
+      ],
+      "id": "11888cdb-bb27-419a-8c0a-7e46cd867c9d",
+      "name": "Mock data1"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n    \"Date\": \"04/11/2025\",\n    \"Cate\": \"Dinner\",\n    \"Name\": \"BBQ\",\n    \"Price\": 39\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        640
+      ],
+      "id": "23b03a52-570e-4e8a-8f49-f83fe2df748f",
+      "name": "Mock data2"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "14vf5VPWmr_F726a2qSdYqNX_Ryvwqd9bXxgHL43y0eI",
+          "mode": "list",
+          "cachedResultName": "記帳隨手記",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14vf5VPWmr_F726a2qSdYqNX_Ryvwqd9bXxgHL43y0eI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2021626683,
+          "mode": "list",
+          "cachedResultName": "9月",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14vf5VPWmr_F726a2qSdYqNX_Ryvwqd9bXxgHL43y0eI/edit#gid=2021626683"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Cate",
+              "lookupValue": "Dinner"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        480,
+        672
+      ],
+      "id": "4079ec41-8503-421a-b871-d2fc842c7ffe",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eF51KYvA4IdKaIDP",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "clear",
+        "documentId": {
+          "__rl": true,
+          "value": "14vf5VPWmr_F726a2qSdYqNX_Ryvwqd9bXxgHL43y0eI",
+          "mode": "list",
+          "cachedResultName": "記帳隨手記",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14vf5VPWmr_F726a2qSdYqNX_Ryvwqd9bXxgHL43y0eI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2021626683,
+          "mode": "list",
+          "cachedResultName": "9月",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14vf5VPWmr_F726a2qSdYqNX_Ryvwqd9bXxgHL43y0eI/edit#gid=2021626683"
+        },
+        "keepFirstRow": true
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        480,
+        464
+      ],
+      "id": "908197d0-80a4-457e-9e53-aa2a0b14e1b9",
+      "name": "Clear sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eF51KYvA4IdKaIDP",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "remove",
+        "documentId": {
+          "__rl": true,
+          "value": "14vf5VPWmr_F726a2qSdYqNX_Ryvwqd9bXxgHL43y0eI",
+          "mode": "list",
+          "cachedResultName": "記帳隨手記",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14vf5VPWmr_F726a2qSdYqNX_Ryvwqd9bXxgHL43y0eI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2021626683,
+          "mode": "list",
+          "cachedResultName": "9月",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14vf5VPWmr_F726a2qSdYqNX_Ryvwqd9bXxgHL43y0eI/edit#gid=2021626683"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        704,
+        464
+      ],
+      "id": "3eb61999-dd72-4bdf-80d4-8d8ff0bb72cc",
+      "name": "Delete sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eF51KYvA4IdKaIDP",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Spread Sheet Operations\n",
+        "height": 688,
+        "width": 1072
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -112,
+        160
+      ],
+      "typeVersion": 1,
+      "id": "2a38da8f-5a32-4f82-b997-c1b704f93fd6",
+      "name": "Sticky Note1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Create spreadsheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create spreadsheet": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Create sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mock data": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Mock data1": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mock data2": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "22f6a9df-187e-4c15-b799-04d59b7e3678",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "92f5e17551e54b7829b97a491ca4ebcc28b30e56770ef1f77a4d295952600412"
+  },
+  "id": "M9toUooL52gzBRNO",
+  "tags": []
+}

@@ -1,0 +1,276 @@
+{
+  "name": "2-7. Top 10 Daily Stock Gainers (Taiwan Market)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c9ec9ce8-662b-41bd-8357-9b656b5effb7",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://openapi.twse.com.tw/v1/ exchangeReport/STOCK_DAY_ALL",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "eca0114c-c972-4d18-9191-17343e71dc62",
+      "name": "Get One Day Stock"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4f615e4e-e08c-4d10-b23f-4f6e0883a48b",
+              "name": "Code",
+              "value": "={{ $json.Code }}",
+              "type": "string"
+            },
+            {
+              "id": "68e2162b-c4db-4fc8-b18c-37c4d89dfe19",
+              "name": "Name",
+              "value": "={{ $json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "8f72ed70-4a7b-440d-8e3e-ee8d606a0749",
+              "name": "Trade Volume",
+              "value": "={{ $json.TradeVolume }}",
+              "type": "number"
+            },
+            {
+              "id": "8a1ce9b4-d787-4241-bb4c-6027c8a9f233",
+              "name": "Closing Price",
+              "value": "={{ $json.ClosingPrice }}",
+              "type": "number"
+            },
+            {
+              "id": "27c30a60-6e3d-4b79-9847-ecbb0fde1544",
+              "name": "Movement",
+              "value": "={{ $json.Change.length>0 && $json.ClosingPrice.length>0 ? (Number($json.Change)/ Number($json.ClosingPrice)).round(3) : 0 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "dda87753-c578-4c1d-9825-cf8b661dbfb7",
+      "name": "Data Transform"
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "Movement",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        624,
+        0
+      ],
+      "id": "5cbb3eb9-f2a1-4d69-a743-b8b22ea7f386",
+      "name": "Sort"
+    },
+    {
+      "parameters": {
+        "maxItems": 10
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        832,
+        0
+      ],
+      "id": "44fb4715-081b-4fa0-8cdf-a7885347f1eb",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1fCqzKSgkWC1w6VpJ2J53eHYxS7BXzK9wJK9xp-XG1ow",
+          "mode": "list",
+          "cachedResultName": "Top 10 Daily Stock Gainers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fCqzKSgkWC1w6VpJ2J53eHYxS7BXzK9wJK9xp-XG1ow/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "工作表1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fCqzKSgkWC1w6VpJ2J53eHYxS7BXzK9wJK9xp-XG1ow/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "Code"
+          ],
+          "schema": [
+            {
+              "id": "Code",
+              "displayName": "Code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Trade Volume",
+              "displayName": "Trade Volume",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Closing Price",
+              "displayName": "Closing Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Movement",
+              "displayName": "Movement",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "01924679-db88-48b6-8478-0c4c23fc204d",
+      "name": "Append or update row in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eF51KYvA4IdKaIDP",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get One Day Stock",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get One Day Stock": {
+      "main": [
+        [
+          {
+            "node": "Data Transform",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Transform": {
+      "main": [
+        [
+          {
+            "node": "Sort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "bea25eb1-a422-4369-bc5f-a1bc5e141de1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "92f5e17551e54b7829b97a491ca4ebcc28b30e56770ef1f77a4d295952600412"
+  },
+  "id": "w6YIUTDe8YhudwDj",
+  "tags": []
+}

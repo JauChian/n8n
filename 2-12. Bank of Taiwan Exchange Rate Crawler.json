@@ -1,0 +1,256 @@
+{
+  "name": "2-12. Bank of Taiwan Exchange Rate Crawler",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -16,
+        -176
+      ],
+      "id": "b7e8699c-366e-47b8-b7d3-80b888a8931c",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "=https://rate.bot.com.tw/xrt/quote/2030-12/NZD?Lang=zh-TW ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        208,
+        144
+      ],
+      "id": "caef399c-12d6-4944-8cdf-9c6e99e9e991",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "operation": "extractHtmlContent",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "Date",
+              "cssSelector": "tr > td:nth-child(1) a",
+              "returnArray": true
+            },
+            {
+              "key": "Currency",
+              "cssSelector": "tr > td:nth-child(2) ",
+              "returnArray": true
+            },
+            {
+              "key": "Cash Buying Rate",
+              "cssSelector": "tr > td:nth-child(3)",
+              "returnArray": true
+            },
+            {
+              "key": "Cash Selling Rate",
+              "cssSelector": "tr > td:nth-child(4)",
+              "returnArray": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        432,
+        144
+      ],
+      "id": "130d149f-dc26-4362-aaa2-858a8f401481",
+      "name": "HTML"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f91c4f1b-a71f-47a3-9e0c-f103ab5390d5",
+              "leftValue": "={{ $json.Date }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "empty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "ce7bff7e-a77b-4191-8eeb-fbfe1ca362d9",
+              "leftValue": "={{ $json.Currency }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "empty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "fae780be-2b8d-43d8-bed3-8a0491e3ecfb",
+              "leftValue": "={{ $json[\"Cash Buying Rate\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "empty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "904592e3-bc65-4372-a312-a87fb38fb42e",
+              "leftValue": "={{ $json[\"Cash Selling Rate\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        144
+      ],
+      "id": "969b8085-c7af-4f5e-b9e5-6159e8d932c4",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "errorMessage": "Empty Data!"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        880,
+        48
+      ],
+      "id": "fdedfd02-9de3-459a-bed4-f0d963e60fe2",
+      "name": "Stop and Error",
+      "alwaysOutputData": false,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        880,
+        240
+      ],
+      "id": "85620487-07e2-4930-a319-ce4dccaee67f",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -16,
+        144
+      ],
+      "id": "2b8717e8-5b13-4e08-830d-7353eddca6a1",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {
+    "When clicking ‘Execute workflow’": [
+      {
+        "json": {
+          "year": 2025,
+          "month": 12,
+          "currency": "NZD"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        []
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "UhJErTrQYvh4lZan"
+  },
+  "versionId": "92235ba8-4150-41d3-8f3b-18de27399fa4",
+  "meta": {
+    "instanceId": "92f5e17551e54b7829b97a491ca4ebcc28b30e56770ef1f77a4d295952600412"
+  },
+  "id": "6oaVWAL0Wpuxg2sq",
+  "tags": []
+}

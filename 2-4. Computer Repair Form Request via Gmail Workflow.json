@@ -1,0 +1,159 @@
+{
+  "name": "2-4. Computer Repair Form Request via Gmail Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1fC9IqmRUvvVzvc3SmIWvrwBKmFlWmQeOKtPELxPe7dY",
+          "mode": "list",
+          "cachedResultName": "Computer Repair Request Form 2 (回覆)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fC9IqmRUvvVzvc3SmIWvrwBKmFlWmQeOKtPELxPe7dY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 831640027,
+          "mode": "list",
+          "cachedResultName": "表單回應 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fC9IqmRUvvVzvc3SmIWvrwBKmFlWmQeOKtPELxPe7dY/edit#gid=831640027"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -128
+      ],
+      "id": "ac3fbda6-fba9-4a73-8615-3fa573fc866b",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "wgstih6IWy15AAmc",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ef2a20d6-bedb-4fbf-92b9-ab7f4db17a37",
+              "leftValue": "={{ $json[\" 問題嚴重程度\"] }}",
+              "rightValue": "嚴重",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        -128
+      ],
+      "id": "9e1481b6-8434-4d0d-b66a-badd91a470f8",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "joy_mail1125@hotmail.com",
+        "subject": "=Hello  {{ $json[\"申請人姓名\"] }}",
+        "message": "=Hello  {{ $json[\"申請人姓名\"] }}",
+        "options": {
+          "replyToSenderOnly": true
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        448,
+        -224
+      ],
+      "id": "72ccc4e9-6ffe-4796-9250-ca0bee7c34ea",
+      "name": "Send a message",
+      "webhookId": "dd27955d-9ed6-465d-ba8d-14f19048df7d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "XY01ctifFjarwq5L",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        448,
+        -32
+      ],
+      "id": "3100fd77-7589-41df-a93a-3fea923d3317",
+      "name": "No Operation, do nothing"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "41932ed8-b6f5-4941-a21e-f0572de3b7bd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "92f5e17551e54b7829b97a491ca4ebcc28b30e56770ef1f77a4d295952600412"
+  },
+  "id": "3H1g2pAqHv2u5YXr",
+  "tags": []
+}

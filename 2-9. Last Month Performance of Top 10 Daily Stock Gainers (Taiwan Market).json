@@ -1,0 +1,397 @@
+{
+  "name": "2-9. Last Month Performance of Top 10 Daily Stock Gainers (Taiwan Market)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        0
+      ],
+      "id": "307f9105-65f9-4c65-984a-a4547431f890",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "Movement",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        624,
+        -96
+      ],
+      "id": "9d29eb99-491c-4dd7-b84a-01e8a755c6da",
+      "name": "Sort"
+    },
+    {
+      "parameters": {
+        "maxItems": 10
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        848,
+        -96
+      ],
+      "id": "2a2dc5ce-124e-4e97-8587-27a7eac730d3",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ed16e0ce-30de-40a2-a8fd-f3024d01a2cc",
+              "name": "Data",
+              "value": "={{ $json.Date }}",
+              "type": "string"
+            },
+            {
+              "id": "a76ca425-b2bc-44cf-9fe7-7fb575de1bc2",
+              "name": "Code",
+              "value": "={{ $json.Code }}",
+              "type": "string"
+            },
+            {
+              "id": "1e7edb7a-427a-4c73-89e0-9f9f60fb5117",
+              "name": "Name",
+              "value": "={{ $json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "0868c033-add3-4341-bd62-686fe970df09",
+              "name": "Trade Volume",
+              "value": "={{ $json.TradeVolume }}",
+              "type": "string"
+            },
+            {
+              "id": "005b5670-e11d-44de-8ef4-971648549520",
+              "name": "Closing Price",
+              "value": "={{ $json.ClosingPrice }}",
+              "type": "string"
+            },
+            {
+              "id": "edc9a226-3bac-4b64-af2f-4df724762e54",
+              "name": "Movement",
+              "value": "={{  $json.Change.length>0 && $json.ClosingPrice.length>0 ? (Number($json.Change)/ Number($json.ClosingPrice)).round(3) : 0 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        -96
+      ],
+      "id": "6b9a4d98-de0d-4dc8-82f2-995dd0ec888d",
+      "name": "Data Transform"
+    },
+    {
+      "parameters": {
+        "url": "https://openapi.twse.com.tw/v1/ exchangeReport/STOCK_DAY_ALL",
+        "options": {
+          "response": {
+            "response": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        176,
+        -96
+      ],
+      "id": "4285b152-88f8-4db3-8c10-2d75c8314d3e",
+      "name": "Get Daily Stock"
+    },
+    {
+      "parameters": {
+        "url": "https://openapi.twse.com.tw/v1/exchangeReport/FMSRFK_ALL",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        624,
+        96
+      ],
+      "id": "385dabe0-c2ae-4c94-b256-9e95d619ae71",
+      "name": "Get Last Month Stock"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"Code\": \"{{ $json.Code }}\",\n  \"Name\": \"{{ $json.Name }}\",\n  \"Previous Month’s Highest Price\" : \"{{ $json.HighestPrice }}\",\n  \"Previous Month’s Lowest Price\" : \"{{ $json.LowestPrice }}\"\n}\n ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        848,
+        96
+      ],
+      "id": "31f72cf7-c187-460c-afea-84166698db70",
+      "name": "Month Data Transform"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "fieldsToMatchString": "Code, Name",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1072,
+        0
+      ],
+      "id": "0967fe74-d39f-488b-8933-a258209aae01",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1_kVVPZIeVCuNBofKQ95M-mETqF4dFy45FaaL2DwFTqw",
+          "mode": "list",
+          "cachedResultName": "Top 10 Daily Stock Gainers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_kVVPZIeVCuNBofKQ95M-mETqF4dFy45FaaL2DwFTqw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "工作表1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fCqzKSgkWC1w6VpJ2J53eHYxS7BXzK9wJK9xp-XG1ow/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "Code"
+          ],
+          "schema": [
+            {
+              "id": "Data",
+              "displayName": "Data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Code",
+              "displayName": "Code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Trade Volume",
+              "displayName": "Trade Volume",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Closing Price",
+              "displayName": "Closing Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Movement",
+              "displayName": "Movement",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Previous Month’s Highest Price",
+              "displayName": "Previous Month’s Highest Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Previous Month’s Lowest Price",
+              "displayName": "Previous Month’s Lowest Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1296,
+        0
+      ],
+      "id": "4cae0521-ba11-4ea4-93d0-6813a4b9b335",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eF51KYvA4IdKaIDP",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Sort": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Transform": {
+      "main": [
+        [
+          {
+            "node": "Sort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get Last Month Stock",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Daily Stock",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Daily Stock": {
+      "main": [
+        [
+          {
+            "node": "Data Transform",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Last Month Stock": {
+      "main": [
+        [
+          {
+            "node": "Month Data Transform",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Month Data Transform": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "0fa2a91c-94d5-43af-a385-936ba2bc14c5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "92f5e17551e54b7829b97a491ca4ebcc28b30e56770ef1f77a4d295952600412"
+  },
+  "id": "Hm1aiT35CqSnV2n3",
+  "tags": []
+}
